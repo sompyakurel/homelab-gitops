@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: ghar-backend
-          image: ghcr.io/sompyakurel/ghar-backend:sha-0000000
+          image: ghcr.io/sompyakurel/ghar-backend:sha-60d675f
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
