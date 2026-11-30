@@ -178,6 +178,11 @@ data:
           <i class="dot unknown" data-door="ghar" title="Checking status…"></i>
           <b>Ghar</b><span>Learn Nepali</span>
         </a>
+        <a class="door" href="http://192.168.1.21:30081/health" data-name="Ghar staging" data-keys="ghar staging backend test dev nepali">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
+          <i class="dot unknown" data-door="staging" title="Checking status…"></i>
+          <b>Ghar staging</b><span>Backend test env</span>
+        </a>
         <a class="door" href="http://192.168.1.21:30095" data-name="Status" data-keys="status uptime kuma monitors health">
           <svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6.5 4.5 13L16.5 12H21"/></svg>
           <i class="dot unknown" data-door="status" title="Checking status…"></i>
@@ -302,7 +307,8 @@ data:
       });
 
       var DOORS = { proxmox: ['Proxmox'], grafana: ['Grafana'],
-                    ghar: ['Ghar website', 'backend-patient-wave-3724.fly.dev'], photos: ['4. Photos'] };
+                    ghar: ['Ghar website', 'backend-patient-wave-3724.fly.dev'], photos: ['4. Photos'],
+                    staging: ['Ghar staging'] };
       function norm(s) { return String(s).trim().toLowerCase(); }
       var RANK = { 0: 0, 2: 1, 3: 2, 1: 3 };
       var CLS = { 0: 'down', 1: 'up', 2: 'pending', 3: 'maint' };
@@ -446,3 +452,4 @@ data:
             proxy_read_timeout 10s;
         }
     }
+
