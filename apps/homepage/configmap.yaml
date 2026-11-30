@@ -178,7 +178,7 @@ data:
           <i class="dot unknown" data-door="ghar" title="Checking status…"></i>
           <b>Ghar</b><span>Learn Nepali</span>
         </a>
-        <a class="door" href="http://192.168.1.21:30081/health" data-name="Ghar staging" data-keys="ghar staging backend test dev nepali">
+        <a class="door" href="http://192.168.1.21:30081/" data-name="Ghar staging" data-keys="ghar staging backend test dev nepali">
           <svg class="icon" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
           <i class="dot unknown" data-door="staging" title="Checking status…"></i>
           <b>Ghar staging</b><span>Backend test env</span>
