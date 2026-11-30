@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ghar-backend
+  namespace: ghar-staging
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: ghar-backend
+  template:
+    metadata:
+      labels:
+        app: ghar-backend
+    spec:
+      containers:
+        - name: ghar-backend
+          image: ghcr.io/sompyakurel/ghar-backend:staging
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DB_PATH
+              value: /data/leaderboard.db
+            - name: WEB_ORIGIN
+              value: http://192.168.1.21:30081
+            - name: API_ORIGIN
+              value: http://192.168.1.21:30081
+            - name: ASK_ENABLED
+              value: "0"
+            - name: BOARD_UPLOAD_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ghar-backend-secrets
+                  key: BOARD_UPLOAD_TOKEN
+            - name: STRIPE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ghar-backend-secrets
+                  key: STRIPE_SECRET_KEY
+          resources:
+            limits:
+              memory: 512Mi
+              cpu: 500m
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: ghar-data
