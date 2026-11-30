@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: ghar-backend
-          image: ghcr.io/sompyakurel/ghar-backend:staging
+          image: ghcr.io/sompyakurel/ghar-backend:sha-60d675f
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
@@ -63,3 +63,4 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: ghar-data
+
